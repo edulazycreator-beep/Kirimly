@@ -92,7 +92,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; gap: 10px;
   text-decoration: none; font-size: 19px; font-weight: 600; letter-spacing: -0.02em;
 }
-.brand-mark { width: 23px; height: 23px; color: var(--text); }
+.brand-mark {
+  width: 26px; height: 26px; flex: 0 0 auto; display: block;
+  border-radius: 7px; outline: 1px solid var(--line-soft); outline-offset: -1px;
+}
 
 .nav-toggle {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
