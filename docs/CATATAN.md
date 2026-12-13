@@ -16,6 +16,12 @@
 - Label teks di hero-meta pecah 2 baris di HP sempit → turunkan ukuran (13.5/12.5px) dan `gap` 12px, jangan paksa satu baris.
 - Workspace runner bisa ter-reset setelah lama idle → commit & push segera setelah verifikasi supaya hasil tidak hilang; perbaikan teks berikutnya bisa lewat `github_edit_file`.
 
+## Ikon merek (identitas aplikasi)
+- Sumber tunggal: `app/src/main/res/drawable/ic_launcher_foreground.xml` (paper plane, Midnight Mono) + `values/colors.xml` `ic_launcher_background #000000`.
+- Warna: badan `#F9F8F9`, lipatan `#8C8C8B`, garis angin `#5C5C5C`. Jangan menggambar ulang bentuk lain — situs harus memakai mark yang sama dengan launcher.
+- Turunan di `docs/assets/`: `icon.svg` (dipakai favicon + logo nav/footer, 26px), `icon-180.png` (apple-touch), `icon-192.png` (manifest), `icon-512.png`, `og.png` 1200×630 (ikon + "Kirimly" + "Kirim file antarperangkat tanpa internet").
+- Domain kanonik: `https://kirimly.9droid.my.id/` (lihat `docs/CNAME`); semua URL absolut di meta og/twitter/canonical memakai domain ini.
+
 ## Verifikasi lokal
 - Jalankan `python3 -m http.server 8765 --directory docs` dari akar repo, lalu buka `http://localhost:8765`.
 - `node --check docs/assets/main.js` untuk sintaks interaksi.
