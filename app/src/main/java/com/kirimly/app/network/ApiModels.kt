@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ServerInfoResponse(
     val app: String = "Kirimly",
-    val version: String = "1.0.0",
+    val version: String = com.kirimly.app.BuildConfig.VERSION_NAME,
     val deviceName: String,
     val platform: String = "android",
     val pinRequired: Boolean,
