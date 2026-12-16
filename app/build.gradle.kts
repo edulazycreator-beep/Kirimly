@@ -8,19 +8,34 @@ plugins {
 
 android {
     namespace = "com.kirimly.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.kirimly.app"
         minSdk = 26
-        targetSdk = 35
+        // Google Play requires API 36 (Android 16) for new apps and updates since 31 Aug 2026.
+        targetSdk = 36
         // CI run number keeps every build installable over the previous one.
         val ciRun = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
         versionCode = 100 + ciRun
-        versionName = "1.2.$ciRun"
+        versionName = "1.3.$ciRun"
 
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    // Upload key for Google Play, supplied by CI secrets (never committed). Without it the
+    // release build is signed with the debug key: installable for testing, not for Play.
+    val keystorePath = System.getenv("KIRIMLY_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null && file(keystorePath).exists()) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("KIRIMLY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KIRIMLY_KEY_ALIAS")
+                keyPassword = System.getenv("KIRIMLY_KEY_PASSWORD")
+            }
         }
     }
 
@@ -29,6 +44,7 @@ android {
             isMinifyEnabled = false
         }
         release {
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
