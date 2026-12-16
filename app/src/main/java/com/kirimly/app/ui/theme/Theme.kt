@@ -10,7 +10,10 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalView
@@ -361,11 +364,10 @@ fun KirimlyTheme(
     val colorScheme = kirimlyColorScheme(palette, dark)
     val view = LocalView.current
     if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as? Activity)?.window ?: return@SideEffect
-            val controller = WindowCompat.getInsetsController(window, view)
-            controller.isAppearanceLightStatusBars = !dark
-            controller.isAppearanceLightNavigationBars = !dark
+        // Status / navigation bar icons follow Kirimly's own theme (not the system's dark mode):
+        // dark icons on the light theme, light icons on the dark theme.
+        LaunchedEffect(dark) {
+            (view.context as? ComponentActivity)?.applySystemBarIcons(dark)
         }
     }
     MaterialTheme(
@@ -374,4 +376,27 @@ fun KirimlyTheme(
         shapes = KirimlyShapes,
         content = content
     )
+}
+
+/** Last theme applied to the system bars, so it can be re-applied after the splash screen exits. */
+private val appliedDarkBars = java.util.WeakHashMap<Activity, Boolean>()
+
+/**
+ * Transparent edge-to-edge bars with icon colours matching the app theme. Uses explicit
+ * light/dark styles so `enableEdgeToEdge`'s "follow the system" default can't override it.
+ */
+fun ComponentActivity.applySystemBarIcons(dark: Boolean) {
+    appliedDarkBars[this] = dark
+    val transparent = android.graphics.Color.TRANSPARENT
+    val style = if (dark) SystemBarStyle.dark(transparent) else SystemBarStyle.light(transparent, transparent)
+    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+    WindowCompat.getInsetsController(window, window.decorView).apply {
+        isAppearanceLightStatusBars = !dark
+        isAppearanceLightNavigationBars = !dark
+    }
+}
+
+/** The splash screen restores the theme's bar style when it goes away; put ours back. */
+fun ComponentActivity.reapplySystemBarIcons() {
+    appliedDarkBars[this]?.let { applySystemBarIcons(it) }
 }

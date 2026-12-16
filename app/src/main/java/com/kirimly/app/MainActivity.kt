@@ -29,6 +29,7 @@ import com.kirimly.app.ui.KirimlyApp
 import com.kirimly.app.ui.MainViewModel
 import com.kirimly.app.ui.screens.OnboardingScreen
 import com.kirimly.app.ui.theme.KirimlyTheme
+import com.kirimly.app.ui.theme.reapplySystemBarIcons
 
 class MainActivity : ComponentActivity() {
 
@@ -67,7 +68,10 @@ class MainActivity : ComponentActivity() {
             }
             AnimatorSet().apply {
                 playTogether(animators)
-                doOnEnd { provider.remove() }
+                doOnEnd {
+                    provider.remove()
+                    reapplySystemBarIcons()
+                }
                 start()
             }
         }
