@@ -26,3 +26,7 @@
 - Jalankan `python3 -m http.server 8765 --directory docs` dari akar repo, lalu buka `http://localhost:8765`.
 - `node --check docs/assets/main.js` untuk sintaks interaksi.
 - Cek di `runner__browse`: mobile (menu → X, tab galeri, FAQ) dan desktop; tidak ada scroll horizontal.
+
+## Hosting & cache
+- Domain `kirimly.9droid.my.id` lewat **Cloudflare** (proxy) di depan GitHub Pages. Saat deploy, edge Cloudflare bisa menyimpan 404/versi rusak untuk file `/assets/*` → halaman tampil tanpa CSS di sebagian wilayah. Solusi cepat: Cloudflare → Caching → Purge Everything.
+- Halaman `/privacy/` (dipakai Play Store) menanam CSS, JS, dan ikon langsung di HTML supaya tetap rapi walau cache `/assets` rusak. Jika `assets/styles.css` diubah, salin ulang ke `<style>` di `privacy/index.html`.
