@@ -45,6 +45,8 @@ android {
         }
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Native debug symbols (from dependencies) packed into the AAB so Play can symbolicate crashes/ANRs.
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
