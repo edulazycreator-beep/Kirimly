@@ -29,4 +29,5 @@
 
 ## Hosting & cache
 - Domain `kirimly.9droid.my.id` lewat **Cloudflare** (proxy) di depan GitHub Pages. Saat deploy, edge Cloudflare bisa menyimpan 404/versi rusak untuk file `/assets/*` → halaman tampil tanpa CSS di sebagian wilayah. Solusi cepat: Cloudflare → Caching → Purge Everything.
-- Halaman `/privacy/` (dipakai Play Store) menanam CSS, JS, dan ikon langsung di HTML supaya tetap rapi walau cache `/assets` rusak. Jika `assets/styles.css` diubah, salin ulang ke `<style>` di `privacy/index.html`.
+- `docs/index.html` dan `docs/privacy/index.html` adalah **hasil build**: CSS, JS, font, ikon, dan screenshot ditanam langsung (data URI) supaya halaman tetap rapi walau `/assets` gagal dimuat di jaringan/edge tertentu.
+- Sumbernya di `docs/_src/` (diabaikan Jekyll). Edit `docs/_src/*.html` atau `docs/assets/*`, lalu jalankan `python3 tools/build-site.py`. Jangan edit `docs/index.html` langsung.
