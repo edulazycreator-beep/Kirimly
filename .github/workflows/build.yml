@@ -16,6 +16,8 @@ jobs:
     name: Build debug + release
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -103,6 +105,20 @@ jobs:
             app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: error
           retention-days: 30
+
+      # Public direct download link (no login): https://github.com/<repo>/releases/download/play-latest/kirimly.aab
+      - name: Publish AAB to the "play-latest" release
+        if: steps.keystore.outputs.signed == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/bundle/release/*.aab kirimly.aab
+          code=$(grep -oE 'versionCode = [0-9]+ \+ ciRun|versionCode = [^\n]+' app/build.gradle.kts | head -1)
+          gh release delete play-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create play-latest kirimly.aab --target "$GITHUB_SHA" --prerelease \
+            --title "Kirimly — AAB untuk Play Console (build ${GITHUB_RUN_NUMBER})" \
+            --notes "AAB bertanda tangan untuk diunggah ke Google Play Console. Commit: ${GITHUB_SHA::7}, build ${GITHUB_RUN_NUMBER}."
 
   smoke-test:
     name: Release build runs on Android 16 emulator
