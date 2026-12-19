@@ -44,3 +44,4 @@ build("index.html", "index.html")
 build("privacy.html", "privacy/index.html")
 # Same page at a fresh URL (never cached by any browser or CDN edge); use this one in Play Console.
 build("privacy.html", "kebijakan-privasi/index.html")
+build("terms.html", "ketentuan-layanan/index.html")
