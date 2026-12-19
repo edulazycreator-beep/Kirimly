@@ -95,6 +95,6 @@ Made by Munawar Tamimi.
 **Kategori / Category:** Alat (Tools)
 **Tag:** transfer file, berbagi file, iPhone, Wi-Fi
 **Email kontak:** (isi email developer di Play Console)
-**Kebijakan privasi:** https://github.com/edulazycreator-beep/Kirimly/blob/main/docs/privacy-policy.md
+**Kebijakan privasi:** https://kirimly.9droid.my.id/privacy/
 **Ikon:** `kirimly-icon-512.png` (512×512, PNG, tanpa transparansi)
 **Gambar fitur:** `kirimly-feature-graphic.png` (1024×500)
