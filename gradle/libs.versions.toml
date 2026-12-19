@@ -14,7 +14,7 @@ ktor = "2.3.12"
 kotlinxSerialization = "1.7.3"
 coroutines = "1.9.0"
 zxing = "3.5.3"
-billing = "7.1.1"
+billing = "8.0.0"
 playReview = "2.0.2"
 
 [libraries]

@@ -14,7 +14,6 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
-import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
 import com.kirimly.app.R
 import com.kirimly.app.data.prefs.UserPreferencesRepository
@@ -27,6 +26,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 
 /**
  * Kirimly Pro: one Google Play in-app product, bought once and owned forever.
@@ -45,6 +46,7 @@ class ProManager(
     private val client: BillingClient = BillingClient.newBuilder(context.applicationContext)
         .setListener(this)
         .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
+        .enableAutoServiceReconnection()
         .build()
 
     private var details: ProductDetails? = null
@@ -102,8 +104,16 @@ class ProManager(
                     )
                 )
                 .build()
-            val result = client.queryProductDetails(params)
-            details = result.productDetailsList?.firstOrNull()
+            // Billing 8: the listener receives a QueryProductDetailsResult.
+            val list = suspendCancellableCoroutine<List<ProductDetails>> { cont ->
+                client.queryProductDetailsAsync(params) { billingResult, result ->
+                    cont.resume(
+                        if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) result.productDetailsList
+                        else emptyList()
+                    )
+                }
+            }
+            details = list.firstOrNull { it.productId == PRODUCT_ID }
             _price.value = details?.oneTimePurchaseOfferDetails?.formattedPrice
             _status.value = if (details != null) Status.READY else Status.UNAVAILABLE
             restore(silent = true)
