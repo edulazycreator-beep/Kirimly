@@ -51,7 +51,7 @@ Pasang `kirimly-release-apk` dan coba: kirim/terima Android↔Android, iPhone le
 3. Unggah `.aab` dari artifact `kirimly-play-aab`, beserta `mapping.txt` (untuk membaca laporan crash).
 4. **Monetisasi → Produk dalam aplikasi**: buat produk sekali beli `kirimly_pro`, atur harga, aktifkan. Lengkapi profil pembayaran.
 5. **Konten aplikasi**:
-   - Kebijakan privasi: `https://kirimly.9droid.my.id/privacy/` (cadangan: https://github.com/edulazycreator-beep/Kirimly/blob/main/docs/privacy-policy.md).
+   - Kebijakan privasi: `https://kirimly.9droid.my.id/kebijakan-privasi/` (cadangan: https://github.com/edulazycreator-beep/Kirimly/blob/main/docs/privacy-policy.md).
    - Keamanan data: isi sesuai `data-safety.md`.
    - Foreground service: pilih **Sinkronisasi data**, alasan dan video sesuai `permissions.md`.
    - Rating konten: kategori Alat (Tools).
