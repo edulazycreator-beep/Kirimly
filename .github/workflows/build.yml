@@ -114,11 +114,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp app/build/outputs/bundle/release/*.aab kirimly.aab
+          cp app/build/outputs/apk/release/*.apk kirimly.apk
           code=$(grep -oE 'versionCode = [0-9]+ \+ ciRun|versionCode = [^\n]+' app/build.gradle.kts | head -1)
           gh release delete play-latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create play-latest kirimly.aab --target "$GITHUB_SHA" --prerelease \
+          gh release create play-latest kirimly.aab kirimly.apk --target "$GITHUB_SHA" --prerelease \
             --title "Kirimly — AAB untuk Play Console (build ${GITHUB_RUN_NUMBER})" \
-            --notes "AAB bertanda tangan untuk diunggah ke Google Play Console. Commit: ${GITHUB_SHA::7}, build ${GITHUB_RUN_NUMBER}."
+            --notes "kirimly.aab: untuk Google Play Console. kirimly.apk: untuk dipasang langsung di HP. Commit: ${GITHUB_SHA::7}, build ${GITHUB_RUN_NUMBER}."
 
   smoke-test:
     name: Release build runs on Android 16 emulator
